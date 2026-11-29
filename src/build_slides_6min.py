@@ -26,14 +26,16 @@ LIVE = "https://aithal007.github.io/DAS732-A3-Visual-Analytics/"
 # slide shots show that slide; "APP:<tab>" shots show the browser on that tab of the app.
 SHOTS = [
     (1, "Parikshith", "Slideshow on slide 1 (title).",
-     "We are Team Plot Twist. A1 asked: did mobile leapfrogging close the digital divide? We test it with three "
-     "workflows, one per team member.", 0),
+     "We are Team Plot Twist. Our data: A1's Our World in Data internet panel, 217 countries, 1960 to 2025: "
+     "internet users, mobile, landlines, broadband and phone ownership. A1 asked if mobile leapfrogging closed the "
+     "digital divide. Our main question: can infrastructure and history explain and forecast who gets online, and "
+     "does feeding our findings back into the data change the answer?", 0),
     (2, "Varshith", "Next slide (main question, three workflows).",
-     "Statistics, unsupervised mining and supervised learning: each workflow has its own hypotheses, its figures "
-     "plugged in, a numbered analysis path and one feedback loop. A synthesis combines them.", 0),
+     "We answer it with three workflows, one per member: statistics, unsupervised mining and supervised "
+     "learning, each with its own hypotheses and feedback loop.", 0),
     (3, "Parikshith", "Next slide (V0). Trace one lane left to right with the mouse.",
-     "Keim's diamond, unrolled: each lane is one workflow, with one red feedback loop that changes the data "
-     "between iteration one and two.", 0),
+     "Keim's diamond, unrolled: each lane has one red feedback loop that changes the data between two "
+     "iterations.", 0),
     (4, "Parikshith", "Next slide (W1 diagram). Point at the five verdicts at the top.",
      "My workflow, W1, statistics. Five hypotheses at the top: one supported, one refined, three rejected.", 0),
     (5, "Parikshith", "Next slide (V1).",
