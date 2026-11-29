@@ -26,37 +26,39 @@ LIVE = "https://aithal007.github.io/DAS732-A3-Visual-Analytics/"
 # slide shots show that slide; "APP:<tab>" shots show the browser on that tab of the app.
 SHOTS = [
     (1, "Parikshith", "Slideshow on slide 1 (title).",
-     "We are Team Plot Twist. Our question from A1: did mobile leapfrogging close the digital divide? We test it "
-     "with three visual analytics workflows, one per team member.", 0),
+     "We are Team Plot Twist. A1 asked: did mobile leapfrogging close the digital divide? We test it with three "
+     "workflows, one per team member.", 0),
     (2, "Varshith", "Next slide (main question, three workflows).",
      "Statistics, unsupervised mining and supervised learning: each workflow has its own hypotheses, its figures "
      "plugged in, a numbered analysis path and one feedback loop. A synthesis combines them.", 0),
     (3, "Parikshith", "Next slide (V0). Trace one lane left to right with the mouse.",
-     "This is Keim's diamond, unrolled. Each lane runs iteration 1 on raw data, then a red feedback loop that "
-     "transforms the data, then iteration 2. All three lanes feed one answer.", 0),
-    (4, "Parikshith", "Next slide (W1 diagram). Point at the hypotheses, then at the red band.",
-     "My workflow, W1. Five hypotheses at the top, each with its verdict; the figures numbered in the order I read "
-     "them; the red band is my feedback loop.", 0),
+     "Keim's diamond, unrolled: each lane is one workflow, with one red feedback loop that changes the data "
+     "between iteration one and two.", 0),
+    (4, "Parikshith", "Next slide (W1 diagram). Point at the five verdicts at the top.",
+     "My workflow, W1, statistics. Five hypotheses at the top: one supported, one refined, three rejected.", 0),
     (5, "Parikshith", "Next slide (V1).",
-     "Every region follows an S-curve, but Africa takes off almost 12 years after Europe. Is the divide only a "
-     "delay?", 0),
-    (9, "Parikshith", "Next slide (W1 feedback loop).",
-     "My feedback loop changes the data, not just filters it: errors removed by rule, and every curve re-indexed to "
-     "its own take-off year and its own saturation level.", 0),
+     "201 of 203 countries fit an S-curve. Europe took off around 2006, Africa 2017. A delay, or a different "
+     "curve? Calendar time cannot tell.", 0),
+    (9, "Parikshith", "Next slide (W1 feedback loop). Point at K1.1, K1.2, K1.3, K1.4 in turn.",
+     "Four inferences, each changing the data. One: Fiji's 574 subscriptions are a recording error; errors are "
+     "removed by rule. Two: subscriptions count SIM cards, not people, so H1.3 is rejected; mobile is measured per "
+     "owner. Three: calendar time mixes when a country started with how far it got, so every curve is re-indexed "
+     "to its own take-off and saturation, and the gap becomes headroom. "
+     "Four: broadband has a floor, so it is log-transformed.", 0),
     (10, "Parikshith", "Next slide (V1c). Point at panel b, then panel d.",
-     "In their own time, 201 curves collapse onto one S-curve, and the spread between countries falls from 32 to "
-     "under 10 points. The divide is a delay.", 0),
+     "In their own time, the curves collapse onto one S-curve: spread falls from 32 points to under 10. H1.1 "
+     "supported: the divide is a delay.", 0),
     (12, "Parikshith", "Next slide (V1f). Point at the two medians in panel b.",
-     "And A1's own question: countries that skipped landlines and saturated on mobile are 44 percent online, against "
-     "93 where landlines were built.", 0),
-    ("APP:What if?", "Parikshith", "Alt+Tab to the browser, click the 'What if?' tab. Scenario 1 is selected, "
-     "country India. Click 'Europe's take-off'; then click 'Reset'.",
-     "Now, what if? India took off 16 years after Europe. Give it Europe's take-off year, and its 2025 internet use "
-     "jumps from 71 to 99 percent. Same curve, earlier start.", 4),
-    ("APP:What if?", "Parikshith", "Click scenario 2 (broadband or mobile). Drag 'Mobile' to 100, then drag "
-     "'Fixed broadband' to 20.",
-     "And what if India pushed mobile instead? Mobile to 100 adds about three points. Broadband to 20 per 100 adds "
-     "about 27. That is why leapfrogging did not close the divide.", 4),
+     "A1's question: 22 countries skipped landlines and saturated on mobile, yet are 44 percent online, against 93 where landlines "
+     "were built. H1.5, leapfroggers caught up: rejected.", 0),
+    ("APP:What if?", "Parikshith", "Alt+Tab to the browser, What if? tab, scenario 1, India. Click 'Europe's "
+     "take-off'.",
+     "Let's try it live. What if India had started as early as Europe? Its 71 percent becomes 99. Same curve, "
+     "earlier start.", 4),
+    ("APP:What if?", "Parikshith", "Click scenario 2. Mobile slider: click it, press End (100). Broadband slider: "
+     "drag to about 20.",
+     "What if India pushed mobile? 53 to 56 percent. Broadband to 20 per 100: 83. And below one line per 100 "
+     "almost nothing happens: H1.4, a straight-line effect, rejected.", 5),
     (13, "Sindhoor", "Alt+Tab back to PowerPoint; advance to W2.",
      "My workflow, W2, clusters countries: which kinds exist, how stable are they, and which countries fit none? "
      "Here are my hypotheses and my feedback loop.", 0),
@@ -99,9 +101,10 @@ SHOTS = [
      "then switch on 'Apply conformal re-calibration'.",
      "What if we had trusted that model? Its 80 percent band covers only 50 percent of what happened. Switch on "
      "conformal re-calibration: 83 percent, on the diagonal at every level.", 3),
-    (31, "Parikshith", "Alt+Tab back to PowerPoint; advance to V14.",
-     "Together: every region is on one S-curve, 6 to 12 years behind Europe; broadband and the landline peak, not "
-     "mobile, separate countries today; and every feedback loop improved its check.", 0),
+    (31, "Parikshith", "Alt+Tab back to PowerPoint; advance to V14 (slide 19).",
+     "Together: one S-curve, six to twelve years behind Europe. Closing only in relative terms, so H1.2 is "
+     "refined. Broadband and landline history, not mobile, separate countries today, and every feedback loop "
+     "improved its check.", 0),
     (32, "Varshith", "Next slide (conclusion). Stop recording after 'Thank you'.",
      "So mobile leapfrogging happened, but it did not close the divide. We cannot claim causation, and the forecasts "
      "assume no further drift. Thank you.", 0),
