@@ -1,6 +1,6 @@
 # A3 video script (generated from the slide notes by src/build_slides.py)
 
-Length 19:05. Full deck (for the viva). The 6-minute video uses DAS732_A3_DataStory_6min.pptx. Optional: switch to the app (https://aithal007.github.io/DAS732-A3-Visual-Analytics/ or `streamlit run app.py`) for 10-15 seconds, then return. Every report figure appears on a slide.
+Length 19:05. Full deck (for the live presentation and questions). The 6-minute video uses DAS732_A3_DataStory_6min.pptx. Optional: switch to the app (https://aithal007.github.io/DAS732-A3-Visual-Analytics/ or `streamlit run app.py`) for 10-15 seconds, then return. Every report figure appears on a slide.
 
 ## Slide 1: From Snapshots to Trajectories
 

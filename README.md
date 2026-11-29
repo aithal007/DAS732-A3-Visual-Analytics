@@ -82,25 +82,9 @@ cd report && latexmk -pdf DAS732_A3_Report.tex
 | Sindhoor | W2 (V5b, V6b, W2 loop, V8, V8d) | W2 | What if? Fiji error in the PCA; trajectory map (Archetypes tab) |
 | Varshith | main question, W3 (V10, V13, V12), conclusion | question, W3, close | What if? forecast re-calibration |
 
-Every member should be able to explain the shared core (`src/common.py`), the workflow diagrams and the synthesis V14,
-because viva marks are individual.
+## Use of AI tools
 
-## Viva preparation: likely questions
-
-- **Where is the feedback loop?** Each workflow has one red edge labelled "Feedback loop" (V0, W1-W3). Table III of the report lists every inference, its evidence, the transformation it triggers and why the transformation is more than a filter.
-- **Why "unrolled"?** A cyclic diagram cannot show which pass produced which inference. Unrolling gives two iterations with no self-loops and one labelled loop edge per workflow.
-- **What makes W1's transformation significant?** Every curve is re-expressed in its own time (years since take-off) and scale (share of saturation), and the gap as headroom: a new coordinate system. In it the curves collapse (spread 32 to 10 pp, V1c).
-- **What makes W2's transformation significant?** The unit of analysis changes from a 2024 snapshot to a 26-year curve, and the distance from Euclidean to DTW. 37 of 133 countries change group (V8d).
-- **How do you know Fiji is an error and Monaco is not?** Persistence (V6b): Monaco is flagged every year, Fiji only in 2023-24, with flat ownership (V3).
-- **Why group the CV folds by country?** Rows of the same country are near-duplicates across years. Random K-fold would leak a country's own history into its test fold. Grouping tests generalisation to an unseen country.
-- **Is any feature leaking the target?** No. A guard rejects duplicates, counts and any column named "internet". Features are past-only (the landline peak is an expanding maximum). The trajectory clusters use the target and are deliberately not used as a feature.
-- **Why k = 3?** k = 2 has the highest silhouette but misassigns two countries and only separates low from high. Within k = 3 to 6, k = 3 has the best silhouette. It is only moderately stable (bootstrap ARI 0.64; 15 border countries; V5b), and the report says so.
-- **Is the leapfrog test (V1f) causal?** No. The landline peak also stands for the national investment and income that built both networks, and no income variable is used by design. V1f shows only that mobile saturation without landlines did not come with internet use (median 44% vs 93% online, p = 1e-11; rho 0.86 within Africa).
-- **Why DTW, and why is its eta-squared lower?** Countries follow the same S-curve shifted in time (V1, V1c). DTW aligns shifts within a 5-year band (V8a), so it groups by shape; timing alone is separated better by Euclidean k-means (eta-squared 0.82 vs 0.59).
-- **What is PSI?** PSI = Σ (cur − base)·ln(cur/base) over the baseline's deciles. Thresholds: below 0.1 keep the model; 0.1 to 0.2 evaluate; above 0.2 retrain or re-calibrate.
-- **What is CQR?** Fit the quantile models on years up to 2017 and score 2018-20, using the score max(lo − y, y − hi). Take the ⌈(n+1)(1−α)⌉/n quantile of the scores and widen the 2021-25 band by it.
-- **Why does phone ownership top SHAP?** Ownership is observed in only 11% of rows. Elsewhere it is a MICE estimate built from the other indicators, so it acts as a composite index. This is a stated limitation.
-- **Is the 2021-25 forecast a real forecast?** It is a conditional forecast: the model is given each year's observed infrastructure and predicts internet use from it. It tests whether the 2020 relation still holds, not whether infrastructure itself can be foreseen.
-- **Is W3's drift-triggered re-calibration a second feedback loop?** No. It changes neither the data nor the features and starts no new iteration; it is one step inside the model stage M2, driven by the drift view of the same iteration. Each workflow keeps exactly one feedback edge and no self-loops.
-- **Can the numbers be reproduced exactly?** Yes with the pinned versions in `requirements.txt` and fixed seeds. With other library versions the forecast moves slightly (for example RMSE 10.29 instead of 10.11) because gradient-boosting internals change between releases.
-- **Causation?** No. There is no income variable, by design (the question is about infrastructure), so all results are associations.
+Generative AI (Claude, Anthropic) was used to help write and edit the report text, to write the user-interface code of
+the interactive demonstrator and parts of the analysis code, and to discuss and refine our research questions and
+hypotheses. The team ran every analysis, checked every number against the generated outputs, and is responsible for
+the content.

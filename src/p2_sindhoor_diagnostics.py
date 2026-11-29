@@ -1,5 +1,5 @@
 # %% [markdown]
-# # DAS732 A3 — Unsupervised pillar (Sindhoor): 8 viva-ready diagnostics & visuals
+# # DAS732 A3 — Unsupervised pillar (Sindhoor): 8 diagnostics & visuals
 # Input : OWID Internet panel `master_dataset.csv` (1960–2025)
 # Output: ./images/*.png (300 DPI)  |  ./outputs/*.csv (summary tables)
 #
@@ -835,7 +835,7 @@ def main(path: str | None = None):
     plot_embeddings(snap, tr, sil_table)
 
     save_csv(pd.Series(SUMMARY, name="value").to_frame(), "run_summary.csv")
-    show(pd.Series(SUMMARY, name="value").to_frame(), "RUN SUMMARY (viva cheat-sheet)", 40)
+    show(pd.Series(SUMMARY, name="value").to_frame(), "RUN SUMMARY", 40)
 
 
 if __name__ == "__main__":

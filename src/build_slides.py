@@ -1,4 +1,4 @@
-"""Data-story deck for the video demo / live viva: slides/DAS732_A3_DataStory.pptx (32 slides)
+"""Data-story deck for the video demo and live presentation: slides/DAS732_A3_DataStory.pptx (32 slides)
 
 Structure: main question and V0 -> workflow W1 (Parikshith) -> W2 (Sindhoor) -> W3 (Varshith) -> synthesis.
 Design rules (from A1/A2 feedback): every report figure appears; every slide title is the finding;
@@ -597,7 +597,7 @@ print("saved", out, len(prs.slides), "slides")
 
 # video script = the speaker notes, in order
 lines = ["# A3 video script (generated from the slide notes by src/build_slides.py)", "",
-         f"Length {t // 60}:{t % 60:02d}. Full deck (for the viva). The 6-minute video uses DAS732_A3_DataStory_6min.pptx. "
+         f"Length {t // 60}:{t % 60:02d}. Full deck (for the live presentation and questions). The 6-minute video uses DAS732_A3_DataStory_6min.pptx. "
          "Optional: switch to the app (https://aithal007.github.io/DAS732-A3-Visual-Analytics/ or `streamlit run app.py`) for 10-15 seconds, "
          "then return. Every report figure appears on a slide.", ""]
 for i, sl in enumerate(prs.slides, 1):
