@@ -87,4 +87,4 @@ cd report && latexmk -pdf DAS732_A3_Report.tex
 Generative AI (Claude, Anthropic) was used to help write and edit the report text, to write the user-interface code of
 the interactive demonstrator and parts of the analysis code, and to discuss and refine our research questions and
 hypotheses. The team ran every analysis, checked every number against the generated outputs, and is responsible for
-the content.
+the content. Each member's individual statement is in `AI_DISCLOSURE_STATEMENT.pdf`.
