@@ -1,0 +1,98 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{cD}{HTML}{2A78D6}\definecolor{cV}{HTML}{E69F00}\definecolor{cM}{HTML}{009E73}
+\definecolor{cK}{HTML}{CC79A7}\definecolor{cL}{HTML}{C0392B}\definecolor{ink}{HTML}{1F2328}
+\tikzset{
+  nd/.style={draw=#1, fill=#1!8, rounded corners=3pt, line width=0.8pt, align=center, font=\scriptsize,
+             text width=2.55cm, minimum height=1.15cm, inner sep=2pt},
+  ar/.style={-{Stealth[length=2mm]}, line width=0.8pt, color=ink},
+  lp/.style={-{Stealth[length=2.6mm]}, line width=1.4pt, color=cL},
+  tag/.style={font=\bfseries\footnotesize, text=ink, anchor=west},
+  dia/.style={draw=#1, fill=#1!10, ellipse, line width=0.8pt, font=\bfseries\scriptsize, minimum width=1.9cm,
+              minimum height=0.75cm},
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[tag] at (-0.2,4.6) {(a) The Keim diamond as drawn in the lecture: self-loops and one feedback loop};
+\node[dia=cD] (D) at (3.2,2.4) {Data};
+\node[dia=cV] (V) at (6.4,3.6) {Visualization};
+\node[dia=cM] (M) at (6.4,1.2) {Model};
+\node[dia=cK] (K) at (9.6,2.4) {Knowledge};
+\foreach \a/\b in {D/V,D/M,V/M,V/K,M/K}
+  \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, line width=0.7pt, ink] (\a) -- (\b);
+\foreach \n in {D,V,M,K}
+  \draw[-{Stealth[length=1.6mm]}, line width=0.6pt, ink] (\n.north west) .. controls +(-0.5,0.6) and +(0.5,0.6) .. (\n.north east);
+\draw[lp] (K.south) -- ++(0,-1.45) -| (D.south);
+\node[font=\bfseries\scriptsize, text=cL] at (6.4,0.28) {Feedback loop};
+\node[font=\scriptsize, text width=5.6cm, align=left, anchor=west] at (11.4,2.4)
+  {Unrolled below in the lecture's order: Data $\rightarrow$ Visualization $\rightarrow$ Model $\rightarrow$
+   Visualization of the model's results $\rightarrow$ Knowledge (inference), then the labelled feedback loop to
+   the transformed data and a second iteration. Self-loops are folded into the nodes, so several numbered
+   figures can share one Visualization node.};
+\node[tag] at (-0.2,-0.4) {(b) W1 Statistics};
+\node[nd=cD] (w1a0) at (1.60,-1.35) {Raw OWID panel\\complete cases};
+\node[nd=cV] (w1a1) at (4.85,-1.35) {V3: raw SIMs per owner, Fiji};
+\node[nd=cM] (w1a2) at (8.10,-1.35) {Logistic fits; Kruskal--Wallis + Holm; segmented regression; Spearman};
+\node[nd=cV] (w1a3) at (11.35,-1.35) {V1, V1d, V2: fitted curves, take-off map, floor};
+\node[nd=cK] (w1a4) at (14.60,-1.35) {K1: Fiji artefact; SIMs $\neq$ people; delay?; broadband floor};
+\draw[ar] (w1a0) -- (w1a1);
+\draw[ar] (w1a1) -- (w1a2);
+\draw[ar] (w1a2) -- (w1a3);
+\draw[ar] (w1a3) -- (w1a4);
+\node[nd=cD] (w1b0) at (1.60,-3.75) {Transformed panel};
+\node[nd=cV] (w1b1) at (4.85,-3.75) {V9: what the transformation changed};
+\node[nd=cM] (w1b2) at (8.10,-3.75) {Own-time alignment; headroom $\rho$; leapfrog test};
+\node[nd=cV] (w1b3) at (11.35,-3.75) {V1c, V1e, V1f};
+\node[nd=cK] (w1b4) at (14.60,-3.75) {K2: H1.1 supported; H1.2 refined; H1.5 rejected};
+\draw[ar] (w1b0) -- (w1b1);
+\draw[ar] (w1b1) -- (w1b2);
+\draw[ar] (w1b2) -- (w1b3);
+\draw[ar] (w1b3) -- (w1b4);
+\draw[lp] (w1a4.south) -- ++(0,-0.38) -| (w1b0.north);
+\node[fill=white, inner sep=1.5pt, font=\bfseries\scriptsize, text=cL] at (7.2,-2.32) {Feedback loop: artefact rules, per-owner mobile, own time $t-t_0$, headroom};
+\node[tag] at (-0.2,-5.2) {(c) W2 Unsupervised};
+\node[nd=cD] (w2a0) at (1.60,-6.15) {2024 snapshot\\135 countries};
+\node[nd=cV] (w2a1) at (4.85,-6.15) {V4: PCA view of the snapshot};
+\node[nd=cM] (w2a2) at (8.10,-6.15) {k-means / GMM / Ward; bootstrap; Isolation Forest + LOF};
+\node[nd=cV] (w2a3) at (11.35,-6.15) {V5, V5b, V6, V6b, V6c};
+\node[nd=cK] (w2a4) at (14.60,-6.15) {K1: moderately stable; Fiji transient; one year $\neq$ path};
+\draw[ar] (w2a0) -- (w2a1);
+\draw[ar] (w2a1) -- (w2a2);
+\draw[ar] (w2a2) -- (w2a3);
+\draw[ar] (w2a3) -- (w2a4);
+\node[nd=cD] (w2b0) at (1.60,-8.55) {181 country curves};
+\node[nd=cV] (w2b1) at (4.85,-8.55) {V8a: curves under DTW};
+\node[nd=cM] (w2b2) at (8.10,-8.55) {DTW + average-linkage clustering};
+\node[nd=cV] (w2b3) at (11.35,-8.55) {V8, V8d};
+\node[nd=cK] (w2b4) at (14.60,-8.55) {K2: three path archetypes; 37 of 133 regroup};
+\draw[ar] (w2b0) -- (w2b1);
+\draw[ar] (w2b1) -- (w2b2);
+\draw[ar] (w2b2) -- (w2b3);
+\draw[ar] (w2b3) -- (w2b4);
+\draw[lp] (w2a4.south) -- ++(0,-0.38) -| (w2b0.north);
+\node[fill=white, inner sep=1.5pt, font=\bfseries\scriptsize, text=cL] at (7.2,-7.12) {Feedback loop: snapshot $\rightarrow$ 2000--2025 curves; Euclidean $\rightarrow$ DTW};
+\node[tag] at (-0.2,-10.0) {(d) W3 Supervised};
+\node[nd=cD] (w3a0) at (1.60,-10.95) {Raw panel\\4,089 complete rows};
+\node[nd=cV] (w3a1) at (4.85,-10.95) {V2: raw relations (from W1)};
+\node[nd=cM] (w3a2) at (8.10,-10.95) {Ridge, Random Forest, HistGBM; country-grouped CV};
+\node[nd=cV] (w3a3) at (11.35,-10.95) {V7: baseline diagnostics};
+\node[nd=cK] (w3a4) at (14.60,-10.95) {K1: broadband only; mid-level errors; data MNAR};
+\draw[ar] (w3a0) -- (w3a1);
+\draw[ar] (w3a1) -- (w3a2);
+\draw[ar] (w3a2) -- (w3a3);
+\draw[ar] (w3a3) -- (w3a4);
+\node[nd=cD] (w3b0) at (1.60,-13.35) {Transformed panel\\6,223 rows};
+\node[nd=cV] (w3b1) at (4.85,-13.35) {V9: transformed features};
+\node[nd=cM] (w3b2) at (8.10,-13.35) {HistGBM; quantile forecast + CQR; PSI};
+\node[nd=cV] (w3b3) at (11.35,-13.35) {V10, V11, V12b, V13, V12};
+\node[nd=cK] (w3b4) at (14.60,-13.35) {K2: $-14$\% error; drift; 83\% coverage};
+\draw[ar] (w3b0) -- (w3b1);
+\draw[ar] (w3b1) -- (w3b2);
+\draw[ar] (w3b2) -- (w3b3);
+\draw[ar] (w3b3) -- (w3b4);
+\draw[lp] (w3a4.south) -- ++(0,-0.38) -| (w3b0.north);
+\node[fill=white, inner sep=1.5pt, font=\bfseries\scriptsize, text=cL] at (7.2,-11.92) {Feedback loop: 13 history features from W1, in-fold imputation};
+\end{tikzpicture}
+\end{document}
