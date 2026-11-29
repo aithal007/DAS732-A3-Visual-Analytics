@@ -34,15 +34,14 @@ SHOTS = [
      "We answer it with three workflows, one per member: statistics, unsupervised mining and supervised "
      "learning, each with its own hypotheses and feedback loop.", 0),
     (3, "Parikshith", "Next slide (V0). Trace one lane left to right with the mouse.",
-     "Keim's diamond, unrolled: each lane has one red feedback loop that changes the data between two "
-     "iterations.", 0),
+     "Keim's diamond, unrolled: each lane has one red feedback loop between two iterations.", 0),
     (4, "Parikshith", "Next slide (W1 diagram). Point at the five verdicts at the top.",
      "My workflow, W1, statistics. Five hypotheses at the top: one supported, one refined, three rejected.", 0),
     (5, "Parikshith", "Next slide (V1).",
-     "201 of 203 countries fit an S-curve. Europe took off around 2006, Africa 2017. A delay, or a different "
-     "curve? Calendar time cannot tell.", 0),
+     "201 of 203 countries fit an S-curve. Europe took off around 2006, Africa 2017: a delay, or a "
+     "different curve?", 0),
     (9, "Parikshith", "Next slide (W1 feedback loop). Point at K1.1, K1.2, K1.3, K1.4 in turn.",
-     "Four inferences, each changing the data. One: Fiji's 574 subscriptions are a recording error; errors are "
+     "Four inferences, each changes the data. One: Fiji's 574 subscriptions are a recording error; errors are "
      "removed by rule. Two: subscriptions count SIM cards, not people, so H1.3 is rejected; mobile is measured per "
      "owner. Three: calendar time mixes when a country started with how far it got, so every curve is re-indexed "
      "to its own take-off and saturation, and the gap becomes headroom. "
@@ -55,8 +54,8 @@ SHOTS = [
      "were built. H1.5, leapfroggers caught up: rejected.", 0),
     ("APP:What if?", "Parikshith", "Alt+Tab to the browser, What if? tab, scenario 1, India. Click 'Europe's "
      "take-off'.",
-     "Let's try it live. What if India had started as early as Europe? Its 71 percent becomes 99. Same curve, "
-     "earlier start.", 4),
+     "Live: what if India had started as early as Europe? Its 71 percent becomes 99. Same curve, earlier "
+     "start.", 4),
     ("APP:What if?", "Parikshith", "Click scenario 2. Mobile slider: click it, press End (100). Broadband slider: "
      "drag to about 20.",
      "What if India pushed mobile? 53 to 56 percent. Broadband to 20 per 100: 83. And below one line per 100 "
