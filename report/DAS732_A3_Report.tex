@@ -327,6 +327,9 @@ y(t)=\frac{L}{1+e^{-k\,(t-t_0)}},
 where $L$ is the saturation level, $k$ the growth rate and $t_0$ the take-off year at which half of
 $L$ is reached~\cite{rogers2003}. Regional differences in $t_0$ are tested with Kruskal--Wallis and
 pairwise Mann--Whitney tests against Europe, with Holm's correction~\cite{kruskal1952,holm1979}.
+Rank-based tests are used because the take-off years are skewed and the regional groups range from 12 to
+51 countries, so no normality is assumed; Holm's step-down procedure keeps the probability of any false
+positive among the five regional comparisons at 5\%.
 
 \textit{Alignment (iteration~2).} Each series is re-expressed as $\tilde y(a)=100\,y(t_0+a)/L$, the
 share of its own saturation $a$ years after its own take-off. If the divide is a pure delay, the
@@ -342,7 +345,21 @@ mean that low starters catch up.
 \textit{Floor and decoupling.} A segmented regression
 $y=\beta_0+\beta_1x+\beta_2\max(0,x-c)$ with $x=\log(1+\text{broadband})$ is fitted by grid search
 over the breakpoint $c$ and compared with a straight line by an $F$-test. Spearman correlations per
-year are given 95\% intervals by resampling countries 400 times~\cite{efron1993}.
+year are given 95\% intervals by resampling countries 400 times~\cite{efron1993}; countries, not
+country-years, are resampled because they are the independent units.
+
+\textit{Measurement and missingness.} SIMs per owner is mobile subscriptions divided by the share of
+adults owning a phone, in each country's latest year with both values. A country is flagged as a
+multi-SIM market at 1.5 SIMs per owner; Tukey's upper fence ($Q_3+1.5\,\mathrm{IQR}$) separates true
+outliers from this market pattern. Whether data are missing at random is tested, for 2015--2024, by a
+Mann--Whitney comparison of internet use in country-years with and without each indicator.
+
+\textit{Leapfrog test (iteration~2).} Using the engineered landline peak (the highest landline density a
+country ever reached, an expanding maximum), countries in 2024 are split into leapfroggers (peak below 5
+per 100 and capped mobile at least 80) and landline builders (peak above 20). Their internet use is
+compared by a Mann--Whitney test, and the Spearman correlations of landline peak and capped mobile with
+internet use are computed overall and within Africa. The artefact rules applied before all
+iteration-2 analyses are defined in Table~\ref{tab:loops}.
 
 \subsection{Unsupervised mining (W2)}
 The 2024 snapshot is z-scored and analysed by PCA~\cite{jolliffe2016}. $k$-means, a full-covariance
