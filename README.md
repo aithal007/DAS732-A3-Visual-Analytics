@@ -84,7 +84,7 @@ cd report && latexmk -pdf DAS732_A3_Report.tex
 
 ## Use of AI tools
 
-Generative AI (Claude, Anthropic) was used to help write and edit the report text, to write the user-interface code of
-the interactive demonstrator and parts of the analysis code, and to discuss and refine our research questions and
-hypotheses. The team ran every analysis, checked every number against the generated outputs, and is responsible for
+Generative AI was used as follows. Claude (Anthropic) helped write and edit the report text, generated parts of the
+analysis code and the code that draws the workflow diagrams, and was used to discuss and refine our research
+questions and hypotheses. Antigravity was used to write the user-interface code of the interactive demonstrator. The team ran every analysis, checked every number against the generated outputs, and is responsible for
 the content. Each member's individual statement is in `AI_DISCLOSURE_STATEMENT.pdf`.
