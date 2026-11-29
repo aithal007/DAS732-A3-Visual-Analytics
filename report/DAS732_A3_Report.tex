@@ -162,13 +162,13 @@ offline in 2023, concentrated in low-income countries, consistent with the late-
 found in W2.
 
 \textit{Clustering stability, time-series mining and uncertainty.} Consensus
-clustering~\cite{monti2003consensus} measures how often two items are grouped together over resampled
-data, and the cophenetic correlation~\cite{sokal1962cophenetic} measures how faithfully a dendrogram
+clustering measures how often two items are grouped together over resampled
+data, and the cophenetic correlation measures how faithfully a dendrogram
 preserves distances. Dynamic time warping~\cite{sakoe1978dtw} is a standard distance for clustering
-curves that are similar in shape but shifted in time~\cite{aghabozorgi2015}. Concept drift, a change in
+curves that are similar in shape but shifted in time. Concept drift, a change in
 the relation between inputs and target over time, invalidates models trained on earlier
 data~\cite{gama2014}. Conformalised quantile regression~\cite{romano2019cqr} gives prediction intervals
-with finite-sample coverage under exchangeability, and the Population Stability Index~\cite{siddiqi2006}
+with finite-sample coverage under exchangeability, and the Population Stability Index
 is a common drift monitor in deployed ML workflows.
 
 % =========================================================================================
@@ -368,7 +368,7 @@ silhouette $s=\frac{1}{n}\sum_i (b_i-a_i)/\max(a_i,b_i)$~\cite{rousseeuw1987} wi
 subject to a minimum cluster size of 3\% of countries. Stability is measured in two ways: the adjusted
 Rand index (ARI)~\cite{hubert1985} between full-data labels and 200 bootstrap refits, and the
 co-assignment matrix $C_{ij}$, the fraction of refits in which countries $i$ and $j$ share a
-cluster~\cite{monti2003consensus}. Anomalies are ranked by the average percentile rank of Isolation
+cluster. Anomalies are ranked by the average percentile rank of Isolation
 Forest~\cite{liu2008if} and LOF~\cite{breunig2000lof} scores; persistence is measured by refitting an
 Isolation Forest (5\% contamination) in every year with at least 100 complete cases and counting
 the years in which each country is flagged. In iteration~2, trajectories are compared by dynamic time
@@ -376,12 +376,12 @@ warping~\cite{sakoe1978dtw} under a Sakoe--Chiba band of five years,
 \begin{equation}
 \mathrm{DTW}(a,b)=\min_{\pi}\Big(\sum_{(i,j)\in\pi}(a_i-b_j)^2\Big)^{1/2},
 \end{equation}
-clustered by average linkage and checked by the cophenetic correlation~\cite{sokal1962cophenetic};
-iteration-2 labels are matched to iteration-1 labels by the Hungarian method~\cite{kuhn1955hungarian}
+clustered by average linkage and checked by the cophenetic correlation;
+iteration-2 labels are matched to iteration-1 labels by the Hungarian method
 before counting countries that moved.
 
 \subsection{Supervised learning and forecasting (W3)}
-Gradient boosting is the main model (histogram variant~\cite{ke2017lightgbm}); Ridge and Random
+Gradient boosting is the main model (histogram variant); Ridge and Random
 Forest~\cite{breiman2001rf} are baselines. All supervised scores come from 5-fold cross-validation
 in which every fold holds out whole countries, using one fixed country-to-fold map for every
 experiment. Missing predictors in iteration~2 are imputed by chained equations
@@ -393,7 +393,7 @@ For the forecast, quantile models $\hat q_{\alpha/2}$ and $\hat q_{1-\alpha/2}$ 
 up to 2020. Conformalised quantile regression~\cite{romano2019cqr} refits them on years before 2018,
 computes conformity scores $E_i=\max\{\hat q_{\alpha/2}(x_i)-y_i,\;y_i-\hat q_{1-\alpha/2}(x_i)\}$
 on 2018--2020, and widens the interval by the $\lceil(n+1)(1-\alpha)\rceil/n$ empirical quantile of
-the scores. The Population Stability Index~\cite{siddiqi2006} compares the distribution of a variable
+the scores. The Population Stability Index compares the distribution of a variable
 in year $t$ with a reference window (2015--2020) over the reference deciles $b$,
 \begin{equation}
 \mathrm{PSI}_t=\sum_{b}\big(p_{t,b}-p_{\mathrm{ref},b}\big)\ln\frac{p_{t,b}}{p_{\mathrm{ref},b}},
@@ -965,7 +965,7 @@ Model (rows) & RMSE & $R^2$ & $n$ \\
 \midrule
 I1 Ridge, raw (cc) & 13.98$\pm$1.31 & 0.797 & 4089 \\
 I1 Random Forest~\cite{breiman2001rf}, raw (cc) & 11.46$\pm$0.50 & 0.863 & 4089 \\
-I1 HistGBM~\cite{ke2017lightgbm}, raw (cc) & 11.77$\pm$0.77 & 0.856 & 4089 \\
+I1 HistGBM, raw (cc) & 11.77$\pm$0.77 & 0.856 & 4089 \\
 \textbf{I2 HistGBM, eng.\ + MICE (cc)} & \textbf{10.16$\pm$0.58} & \textbf{0.892} & 4089 \\
 \midrule
 Abl.\ A: raw + MICE~\cite{vanbuuren2011mice} (all) & 10.67$\pm$0.64 & 0.892 & 6223 \\
@@ -1263,8 +1263,6 @@ and Figures 2023}. Geneva, Switzerland: ITU, 2023.
 analysis,'' \emph{J. Amer. Statist. Assoc.}, vol.~47, no.~260, pp.~583--621, 1952.
 \bibitem{holm1979} S.~Holm, ``A simple sequentially rejective multiple test procedure,''
 \emph{Scand. J. Statist.}, vol.~6, no.~2, pp.~65--70, 1979.
-\bibitem{cleveland1979} W.~S. Cleveland, ``Robust locally weighted regression and smoothing
-scatterplots,'' \emph{J. Amer. Statist. Assoc.}, vol.~74, no.~368, pp.~829--836, 1979.
 \bibitem{efron1993} B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}.
 New York, NY, USA: Chapman \& Hall, 1993.
 \bibitem{jolliffe2016} I.~T. Jolliffe and J.~Cadima, ``Principal component analysis: A review and
@@ -1273,27 +1271,16 @@ recent developments,'' \emph{Phil. Trans. R. Soc. A}, vol.~374, no.~2065, 2016, 
 validation of cluster analysis,'' \emph{J. Comput. Appl. Math.}, vol.~20, pp.~53--65, 1987.
 \bibitem{hubert1985} L.~Hubert and P.~Arabie, ``Comparing partitions,'' \emph{J. Classification},
 vol.~2, pp.~193--218, 1985.
-\bibitem{monti2003consensus} S.~Monti, P.~Tamayo, J.~Mesirov, and T.~Golub, ``Consensus clustering: A
-resampling-based method for class discovery and visualization of gene expression microarray data,''
-\emph{Mach. Learn.}, vol.~52, pp.~91--118, 2003.
-\bibitem{sokal1962cophenetic} R.~R. Sokal and F.~J. Rohlf, ``The comparison of dendrograms by objective
-methods,'' \emph{Taxon}, vol.~11, no.~2, pp.~33--40, 1962.
-\bibitem{kuhn1955hungarian} H.~W. Kuhn, ``The Hungarian method for the assignment problem,''
-\emph{Naval Res. Logist. Quart.}, vol.~2, no.~1--2, pp.~83--97, 1955.
 \bibitem{liu2008if} F.~T. Liu, K.~M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in \emph{Proc.
 IEEE Int. Conf. Data Mining}, 2008, pp.~413--422.
 \bibitem{breunig2000lof} M.~M. Breunig, H.-P. Kriegel, R.~T. Ng, and J.~Sander, ``LOF: Identifying
 density-based local outliers,'' in \emph{Proc. ACM SIGMOD}, 2000, pp.~93--104.
 \bibitem{sakoe1978dtw} H.~Sakoe and S.~Chiba, ``Dynamic programming algorithm optimization for
 spoken word recognition,'' \emph{IEEE Trans. Acoust., Speech, Signal Process.}, vol.~26, no.~1, pp.~43--49, 1978.
-\bibitem{aghabozorgi2015} S.~Aghabozorgi, A.~S. Shirkhorshidi, and T.~Y. Wah, ``Time-series
-clustering: A decade review,'' \emph{Inf. Syst.}, vol.~53, pp.~16--38, 2015.
 \bibitem{vandermaaten2008} L.~van der Maaten and G.~Hinton, ``Visualizing data using t-SNE,''
 \emph{J. Mach. Learn. Res.}, vol.~9, pp.~2579--2605, 2008.
 \bibitem{breiman2001rf} L.~Breiman, ``Random forests,'' \emph{Mach. Learn.}, vol.~45, no.~1,
 pp.~5--32, 2001.
-\bibitem{ke2017lightgbm} G.~Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting
-decision tree,'' in \emph{Proc. Adv. Neural Inf. Process. Syst.}, 2017, pp.~3146--3154.
 \bibitem{friedman2001} J.~H. Friedman, ``Greedy function approximation: A gradient boosting
 machine,'' \emph{Ann. Statist.}, vol.~29, no.~5, pp.~1189--1232, 2001.
 \bibitem{goldstein2015} A.~Goldstein, A.~Kapelner, J.~Bleich, and E.~Pitkin, ``Peeking inside the
@@ -1307,10 +1294,6 @@ predictions,'' in \emph{Proc. Adv. Neural Inf. Process. Syst.}, 2017, pp.~4765--
 regression,'' in \emph{Proc. Adv. Neural Inf. Process. Syst.}, 2019, pp.~3543--3553.
 \bibitem{gama2014} J.~Gama, I.~\v{Z}liobait\.{e}, A.~Bifet, M.~Pechenizkiy, and A.~Bouchachia, ``A
 survey on concept drift adaptation,'' \emph{ACM Comput. Surv.}, vol.~46, no.~4, pp.~1--37, 2014.
-\bibitem{siddiqi2006} N.~Siddiqi, \emph{Credit Risk Scorecards: Developing and Implementing
-Intelligent Credit Scoring}. Hoboken, NJ, USA: Wiley, 2006.
-\bibitem{pedregosa2011} F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,''
-\emph{J. Mach. Learn. Res.}, vol.~12, pp.~2825--2830, 2011.
 \end{thebibliography}
 
 \onecolumn
