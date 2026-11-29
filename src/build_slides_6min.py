@@ -162,7 +162,8 @@ L = ["# A3 video: 6-minute shot-by-shot script", "",
      f"`slides/{OUT.name}`.", "",
      "## Before recording (5 minutes)", "",
      "1. Start the app locally, in a terminal:",
-     "   ```", "   cd ass3/A3_submission", "   streamlit run app.py", "   ```",
+     "   ```", "   cd DAS732-A3-Visual-Analytics      # the repository root (the folder with app.py)",
+     "   python -m streamlit run app.py", "   ```",
      f"   It opens **{LOCAL}**. Backup if it fails: the live copy at {LIVE} (first load 20-60 s).",
      "2. In the browser: click the **What if?** tab (all four live demos are there), sidebar *Focus country* = "
      "**India**, *Model views show* = **Iteration 2**. Zoom the browser to 90% so whole charts fit. Click scenario 1 "

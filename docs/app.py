@@ -704,7 +704,7 @@ with tabs[10]:
     tracker(["K2"])
     b = card("The answer (V14)", "when · what · who · what the loop changed")
     b.image(str(IMG / "V14_synthesis_answer.png"), width="stretch")
-    oci("Take-off 6-12 years behind Europe; in 2023 broadband ρ 0.79 and landline peak 0.81 against mobile 0.52; "
+    oci("Take-off 6-12 years behind Europe; in 2024 broadband ρ 0.80 and landline peak 0.81 against mobile 0.43-0.47; "
         "archetype broadband medians 0 / 17 / 40 per 100.",
         "Mobile saturated everywhere; fixed infrastructure still records when and how far a country moved.",
         "Mobile leapfrogging happened but did not close the divide. The divide is a delay on one S-curve, narrowing "

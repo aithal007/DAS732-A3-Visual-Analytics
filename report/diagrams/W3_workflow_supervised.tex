@@ -19,7 +19,7 @@
   arr/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, color=#1},
   verdict/.style={rounded corners=2pt, fill=#1, text=white, font=\bfseries\scriptsize, inner sep=1.6pt},
 }
-\newcommand{\img}[3]{\includegraphics[width=#2cm,height=#3cm,keepaspectratio]{../../images/#1}}
+\newcommand{\img}[3]{\includegraphics[width=#2cm,height=#3cm,keepaspectratio]{thumbs/#1}}
 
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -67,7 +67,7 @@
 \draw[box=cL, fill=cL!5, line width=1.1pt] (0,10.09) rectangle (18.1,11.64);
 \node[badge=cL, anchor=north west] at (0.08,11.56) {T};
 \node[ttl, text=cL] at (0.5,11.59) {Feedback loop: transformation $T$ (new predictors and new rows, informed by $K_1$ of W1 and W3)};
-\node[txt=17.8cm] at (0.08,11.14) {\textbf{T1} artefact cells removed (shared core) \quad \textbf{T2} 13 past-only engineered features: landline peak and decline, leapfrog index, years since mobile overtook landlines, SIMs per owner, capped mobile, $\log(1+\text{broadband})$, floor flag, 1- and 3-year momentum \quad \textbf{T3} multivariate imputation (MICE) fitted inside each training fold, with missingness flags: 2{,}134 more usable rows \quad \textbf{T4} inner loop: drift chart above 0.2 $\Rightarrow$ conformal re-calibration};
+\node[txt=17.8cm] at (0.08,11.14) {\textbf{T1} artefact cells removed (shared core) \quad \textbf{T2} 13 past-only engineered features: landline peak and decline, leapfrog index, years since mobile overtook landlines, SIMs per owner, capped mobile, $\log(1+\text{broadband})$, floor flag, 1- and 3-year momentum \quad \textbf{T3} multivariate imputation (MICE) fitted inside each training fold, with missingness flags: 2{,}134 more usable rows. (Conformal re-calibration is not part of $T$: it is a step inside $M_2$ that never changes the data.)};
 \draw[cL, line width=1.6pt, -{Stealth[length=3mm]}] (16.20,11.99) -- (16.20,11.64);
 \node[fill=white, draw=cL, line width=0.8pt, rounded corners=2pt, font=\bfseries\scriptsize, text=cL, inner sep=2pt, anchor=east] at (16.08,11.81) {Feedback loop};
 \node[badge=ink, anchor=south west] at (0,9.42) {ITERATION 2 \textmd{\, transformed data}};
@@ -78,7 +78,7 @@
 \draw[box=cM] (10.85,2.7899999999999983) rectangle (14.0,9.339999999999998);
 \node[badge=cM, anchor=north west] at (10.93,9.259999999999998) {M2};
 \node[ttl, text width=2.40cm, align=left] at (11.469999999999999,9.289999999999997) {Models on $D_2$};
-\node[txt=2.90cm] at (10.93,8.719999999999999) {HistGBM + engineered features\\ablations (MICE vs features)\\SHAP, PDP + ICE\\quantile GBM + CQR; PSI};
+\node[txt=2.90cm] at (10.93,8.719999999999999) {HistGBM + engineered features\\ablations (MICE vs features)\\SHAP, PDP + ICE\\quantile GBM; PSI monitor\\if PSI $>$ 0.2: CQR widens the intervals (inside $M_2$, data unchanged)};
 \draw[box=cK] (14.3,2.7899999999999983) rectangle (18.1,9.339999999999998);
 \node[badge=cK, anchor=north west] at (14.38,9.259999999999998) {K2};
 \node[ttl, text width=3.05cm, align=left] at (14.92,9.289999999999997) {Knowledge $K_2$};

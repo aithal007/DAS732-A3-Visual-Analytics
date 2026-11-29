@@ -548,8 +548,8 @@ fig_slide("V12  Forecasts made in 2020 run low; conformal re-calibration restore
 # ------------------------------------------------------------------ synthesis
 fig_slide("V14  Answer: the divide is a delay on one S-curve, and fixed infrastructure, not mobile, marks the position",
           "V14_synthesis_answer.png", "SYNTHESIS", "K", ["K2"], P, {
-              "Observation": "W1: take-off 6-12 yr behind Europe. W1+W3: 2023 rho broadband 0.79, landline peak "
-                             "0.81, mobile 0.52. W2: broadband 0 / 17 / 40 by archetype.",
+              "Observation": "W1: take-off 6-12 yr behind Europe. W1+W3: 2024 rho broadband 0.80, landline peak "
+                             "0.81, mobile 0.43-0.47. W2: broadband 0 / 17 / 40 by archetype.",
               "Cause": "Mobile saturated everywhere; fixed infrastructure still records when and how far a country "
                        "moved.",
               "Inference": "Mobile leapfrogging happened but did not close the divide. Every feedback loop improved "

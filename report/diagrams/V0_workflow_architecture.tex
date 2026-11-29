@@ -19,7 +19,7 @@
   arr/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, color=#1},
   verdict/.style={rounded corners=2pt, fill=#1, text=white, font=\bfseries\scriptsize, inner sep=1.6pt},
 }
-\newcommand{\img}[3]{\includegraphics[width=#2cm,height=#3cm,keepaspectratio]{../../images/#1}}
+\newcommand{\img}[3]{\includegraphics[width=#2cm,height=#3cm,keepaspectratio]{thumbs/#1}}
 
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -63,13 +63,12 @@
 \node[ttl] at (14.07,11.60) {K$_2$};
 \node[txt=1.95cm] at (14.07,11.20) {one curve, 6--12 yr delay; low starters close least; leapfrogging did not close it};
 \draw[box=cL, fill=cL!6, line width=1pt] (9.05,8.12) rectangle (11.05,11.62);
-\node[ttl, text=cL] at (9.07,11.60) {T: Feedback loop};
+\node[ttl, text=cL] at (9.07,11.60) {T: transformation};
 \node[txt=1.90cm] at (9.07,11.20) {shared T1 (artefacts); own time $t-t_0$; headroom; per owner};
 \draw[arr=ink] (3.85,9.87) -- (4.1,9.87);
 \draw[arr=cV] (6.55,9.87) -- (6.8,9.87);
-\draw[arr=cL, line width=1.4pt] (8.75,9.87) -- (9.05,9.87);
-\draw[arr=cL, line width=1.4pt] (11.05,9.87) -- (11.35,9.87);
 \draw[arr=cV] (13.8,9.87) -- (14.05,9.87);
+\draw[cL, line width=1.8pt, -{Stealth[length=2.6mm]}] (8.6,8.54) -- (11.35,8.54) node[midway, above=1pt, fill=cL!6, inner sep=1pt, font=\bfseries\scriptsize, text=cL] {Feedback loop};
 \draw[arr=cD] (1.75,9.87) -- (2.0,9.87);
 \draw[arr=cK] (16.1,9.87) -- (16.35,9.87);
 \draw[box=ink, fill=white] (2.0,4.41) rectangle (3.85,7.90);
@@ -90,13 +89,12 @@
 \node[ttl] at (14.07,7.88) {K$_2$};
 \node[txt=1.95cm] at (14.07,7.48) {three path archetypes; 37 of 133 regroup};
 \draw[box=cL, fill=cL!6, line width=1pt] (9.05,4.41) rectangle (11.05,7.90);
-\node[ttl, text=cL] at (9.07,7.88) {T: Feedback loop};
+\node[ttl, text=cL] at (9.07,7.88) {T: transformation};
 \node[txt=1.90cm] at (9.07,7.48) {artefacts out; snapshot$\rightarrow$curves; DTW};
 \draw[arr=ink] (3.85,6.15) -- (4.1,6.15);
 \draw[arr=cV] (6.55,6.15) -- (6.8,6.15);
-\draw[arr=cL, line width=1.4pt] (8.75,6.15) -- (9.05,6.15);
-\draw[arr=cL, line width=1.4pt] (11.05,6.15) -- (11.35,6.15);
 \draw[arr=cV] (13.8,6.15) -- (14.05,6.15);
+\draw[cL, line width=1.8pt, -{Stealth[length=2.6mm]}] (8.6,4.83) -- (11.35,4.83) node[midway, above=1pt, fill=cL!6, inner sep=1pt, font=\bfseries\scriptsize, text=cL] {Feedback loop};
 \draw[arr=cD] (1.75,6.15) -- (2.0,6.15);
 \draw[arr=cK] (16.1,6.15) -- (16.35,6.15);
 \draw[box=ink, fill=white] (2.0,0.69) rectangle (3.85,4.19);
@@ -117,13 +115,12 @@
 \node[ttl] at (14.07,4.17) {K$_2$};
 \node[txt=1.95cm] at (14.07,3.77) {$-14$\,\% error; drift; 83\,\% coverage};
 \draw[box=cL, fill=cL!6, line width=1pt] (9.05,0.69) rectangle (11.05,4.19);
-\node[ttl, text=cL] at (9.07,4.17) {T: Feedback loop};
-\node[txt=1.90cm] at (9.07,3.77) {13 history features \textbf{from W1's $K_1$}; in-fold MICE; drift$\Rightarrow$CQR};
+\node[ttl, text=cL] at (9.07,4.17) {T: transformation};
+\node[txt=1.90cm] at (9.07,3.77) {13 history features \textbf{from W1's $K_1$}; in-fold MICE + missingness flags};
 \draw[arr=ink] (3.85,2.44) -- (4.1,2.44);
 \draw[arr=cV] (6.55,2.44) -- (6.8,2.44);
-\draw[arr=cL, line width=1.4pt] (8.75,2.44) -- (9.05,2.44);
-\draw[arr=cL, line width=1.4pt] (11.05,2.44) -- (11.35,2.44);
 \draw[arr=cV] (13.8,2.44) -- (14.05,2.44);
+\draw[cL, line width=1.8pt, -{Stealth[length=2.6mm]}] (8.6,1.11) -- (11.35,1.11) node[midway, above=1pt, fill=cL!6, inner sep=1pt, font=\bfseries\scriptsize, text=cL] {Feedback loop};
 \draw[arr=cD] (1.75,2.44) -- (2.0,2.44);
 \draw[arr=cK] (16.1,2.44) -- (16.35,2.44);
 \node[anchor=north west, font=\scriptsize, text=mut, inner sep=0] at (0,0.43000000000000005) {Solid black: workflow order. Red: the feedback loop of each workflow (one edge per workflow, no self-loops). Bold notes mark knowledge passed between workflows.};

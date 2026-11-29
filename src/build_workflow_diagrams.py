@@ -42,7 +42,7 @@ PREAMBLE = r"""\documentclass[tikz,border=3pt]{standalone}
   arr/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, color=#1},
   verdict/.style={rounded corners=2pt, fill=#1, text=white, font=\bfseries\scriptsize, inner sep=1.6pt},
 }
-\newcommand{\img}[3]{\includegraphics[width=#2cm,height=#3cm,keepaspectratio]{../../images/#1}}
+\newcommand{\img}[3]{\includegraphics[width=#2cm,height=#3cm,keepaspectratio]{thumbs/#1}}
 """
 
 W = 18.1          # diagram width (cm) = IEEE \textwidth, so the figure is printed at 100 %
@@ -255,7 +255,7 @@ W3 = dict(
        r"\textbf{T1} artefact cells removed (shared core) \quad \textbf{T2} 13 past-only engineered features: landline peak and "
        r"decline, leapfrog index, years since mobile overtook landlines, SIMs per owner, capped mobile, $\log(1+\text{broadband})$, "
        r"floor flag, 1- and 3-year momentum \quad \textbf{T3} multivariate imputation (MICE) fitted inside each training fold, "
-       r"with missingness flags: 2{,}134 more usable rows \quad \textbf{T4} inner loop: drift chart above 0.2 $\Rightarrow$ conformal re-calibration"),
+       r"with missingness flags: 2{,}134 more usable rows. (Conformal re-calibration is not part of $T$: it is a step inside $M_2$ that never changes the data.)"),
     it2=[(r"Transformed panel", r"6{,}223 country-years\\13 engineered features\\same folds as iteration 1"),
          (r"Explaining and stress-testing the new model", [
              ("V10_iteration_comparison.png", 2, r"\textbf{V10} same rows: $-14$\,\% error"),
@@ -263,7 +263,7 @@ W3 = dict(
              ("V12b_pdp_calibration.png", 4, r"\textbf{V12b} learned floor; calibration"),
              ("V13_psi_drift_chart.png", 5, r"\textbf{V13} target drifts after 2020"),
              ("V12_forecast_fan_chart.png", 6, r"\textbf{V12} conformal fan chart")], 3),
-         (r"Models on $D_2$", r"HistGBM + engineered features\\ablations (MICE vs features)\\SHAP, PDP + ICE\\quantile GBM + CQR; PSI"),
+         (r"Models on $D_2$", r"HistGBM + engineered features\\ablations (MICE vs features)\\SHAP, PDP + ICE\\quantile GBM; PSI monitor\\if PSI $>$ 0.2: CQR widens the intervals (inside $M_2$, data unchanged)"),
          (r"Knowledge $K_2$", r"\textbf{H3.2} history lowers error by 14\,\% on identical rows\\\textbf{H3.3} post-2020 concept drift; conformal intervals cover 83\,\% at nominal 80\,\%\\$\rightarrow$ feeds the synthesis (V14)")],
     path=r"\textcircled{\scriptsize 1} diagnose the raw baseline (V7) $\rightarrow$ $K_1$ $\rightarrow$ $T$ $\rightarrow$ "
          r"\textcircled{\scriptsize 2} compare iterations on identical rows and folds (V10) $\rightarrow$ \textcircled{\scriptsize 3} explain "
@@ -314,7 +314,7 @@ def master() -> str:
          r"unstable borders; no history; \textbf{Fiji transient} $\Rightarrow$ shared T1", r"artefacts out; snapshot$\rightarrow$curves; DTW",
          "V8_trajectory_archetypes.png", "V8a, V8, V8d", r"three path archetypes; 37 of 133 regroup"),
         ("W3", "Supervised", "Varshith", r"Predict and forecast?", "V7_baseline_diagnostics.png", "V7",
-         r"broadband only; mid-level errors; MNAR", r"13 history features \textbf{from W1's $K_1$}; in-fold MICE; drift$\Rightarrow$CQR",
+         r"broadband only; mid-level errors; MNAR", r"13 history features \textbf{from W1's $K_1$}; in-fold MICE + missingness flags",
          "V12_forecast_fan_chart.png", "V10, V11, V12b, V13, V12", r"$-14$\,\% error; drift; 83\,\% coverage"),
     ]
     lane_h = (top - bot) / 3
@@ -337,10 +337,14 @@ def master() -> str:
             L.append(rf"\node[txt={b - a - 0.1:.2f}cm] at ({a + 0.02},{y1 - 0.42:.2f}) {{{txt}}};")
         a, b = xs[3]
         L.append(rf"\draw[box=cL, fill=cL!6, line width=1pt] ({a},{y0:.2f}) rectangle ({b},{y1:.2f});")
-        L.append(rf"\node[ttl, text=cL] at ({a + 0.02},{y1 - 0.02:.2f}) {{T: Feedback loop}};")
+        L.append(rf"\node[ttl, text=cL] at ({a + 0.02},{y1 - 0.02:.2f}) {{T: transformation}};")
         L.append(rf"\node[txt={b - a - 0.1:.2f}cm] at ({a + 0.02},{y1 - 0.42:.2f}) {{{t}}};")
-        for (p, q2), col in zip(zip(xs[:-1], xs[1:]), ["ink", "cV", "cL", "cL", "cV"]):
-            L.append(rf"\draw[arr={col}{', line width=1.4pt' if col == 'cL' else ''}] ({p[1]},{ym:.2f}) -- ({q2[0]},{ym:.2f});")
+        for (p, q2), col in zip(zip(xs[:-1], xs[1:]), ["ink", "cV", None, None, "cV"]):
+            if col:
+                L.append(rf"\draw[arr={col}] ({p[1]},{ym:.2f}) -- ({q2[0]},{ym:.2f});")
+        ye = y0 + 0.42                       # the feedback edge: K1 -> T -> iteration 2, labelled on the edge
+        L.append(rf"\draw[cL, line width=1.8pt, -{{Stealth[length=2.6mm]}}] ({xs[2][1] - 0.15},{ye:.2f}) -- ({xs[4][0]},{ye:.2f}) "
+                 rf"node[midway, above=1pt, fill=cL!6, inner sep=1pt, font=\bfseries\scriptsize, text=cL] {{Feedback loop}};")
         L.append(rf"\draw[arr=cD] (1.75,{ym:.2f}) -- ({xs[0][0]},{ym:.2f});")
         L.append(rf"\draw[arr=cK] ({xs[5][1]},{ym:.2f}) -- (16.35,{ym:.2f});")
         if i == 0:

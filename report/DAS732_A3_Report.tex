@@ -10,6 +10,7 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{placeins}
+\usepackage{float}
 \usepackage{stfloats}
 \usepackage{microtype}
 \usepackage{url}
@@ -18,7 +19,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={From Snapshots to Trajectories: Three Visual Analytics Workflows on Global Internet Adoption},
   pdfauthor={Parikshith Aithal K V, Sindhoor Ganapathi Hegde, Varshith M Gowda}}
-\graphicspath{{diagrams/}{../images/}}
+\graphicspath{{diagrams/}{figs/}}
 \extrafloats{100}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\dbltopfraction}{0.9}
@@ -307,8 +308,8 @@ history \\
 & K1.2 Errors are largest where histories differ & residuals by level (V7) & (as above) & \\
 & K1.3 Complete cases drop rows missing not at random & MNAR test in W1 ($p=10^{-41}$) & \textbf{T3} MICE fitted inside each
 training fold, with missingness flags: 2{,}134 more rows & new rows, no leakage \\
-& (inner loop) the target drifts after 2020 & PSI 0.44 (V13) & \textbf{T4} conformal re-calibration
-of the forecast intervals & intervals re-derived \\
+& (inside $M_2$, not a loop) the target drifts after 2020 & PSI 0.44 (V13) & none: conformal
+re-calibration widens the forecast intervals; the data are not changed & a model step, not a second loop \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -640,8 +641,9 @@ regional medians.}
 \end{figure*}
 
 \textit{Did leapfrogging close the divide? (Fig.~\ref{fig:v1f}).} The engineered features of T2 allow
-A1's conclusion to be tested directly. In 2024 ($n=143$ countries), the landline peak a country ever
-reached correlates with internet use at $\rho=0.82$, and at 0.86 within Africa alone ($n=39$), whereas
+A1's conclusion to be tested directly. In 2024, among the 143 countries with mobile data, the
+landline peak a country ever reached correlates with internet use at $\rho=0.82$ (0.81 over all 182
+countries, V14), and at 0.86 within Africa alone ($n=39$), whereas
 capped mobile reaches only 0.47. Twenty-two countries never built landlines (peak below 5 per 100) yet
 are saturated on mobile (capped at least 80 per 100); 17 of them are African. Their median internet use
 is 44\%, against 93\% in the 73 countries whose landline peak exceeded 20 per 100 (Mann--Whitney
@@ -881,7 +883,7 @@ measured what the loop changed. The result enters the synthesis (V14c).
 \includegraphics[width=\textwidth,height=0.92\textheight,keepaspectratio]{W3_workflow_supervised.pdf}
 \caption{\textbf{Workflow W3, supervised learning, unrolled.} Question and hypotheses (top); iteration~1
 with the baseline diagnostics; the feedback loop $T$, which adds history features defined by W1's
-inferences and imputed rows, and an inner drift-triggered re-calibration; iteration~2 with five
+inferences and imputed rows; iteration~2, in which a drift-triggered re-calibration is a step of the model $M_2$; five
 figures; the numbered analysis path (bottom).}
 \label{fig:w3}
 \end{figure*}
@@ -920,9 +922,11 @@ Three inferences leave iteration~1 (W3 rows of Table~\ref{tab:loops}): broadband
 model, errors are largest where histories differ, and complete cases drop rows that are missing not at
 random. The transformation adds 13 past-only features whose definitions come from W1's $K_1$ (history,
 per-owner mobile, the broadband floor; V9), and multivariate imputation fitted inside each training
-fold with missingness flags, which makes 2{,}134 further rows usable. An inner loop is added in
-iteration~2: when the drift chart crosses its threshold, the forecast intervals are re-derived by
-conformal calibration.
+fold with missingness flags, which makes 2{,}134 further rows usable. In iteration~2, when the drift
+chart crosses its threshold, the forecast intervals are re-derived by conformal calibration. This is
+not a second feedback loop and not a self-loop: it changes neither the data nor the features and starts
+no new iteration; it is one step inside $M_2$, driven by a view ($V_2$) of the same iteration, which is
+why the W3 diagram draws it in the model box and keeps a single feedback edge.
 
 \subsection{Iteration 2: the transformed model and the forecast}
 \textit{Same rows, same folds (Table~\ref{tab:cv}, Fig.~\ref{fig:v10}).} On identical rows (the 4{,}089
@@ -1009,7 +1013,10 @@ year for a stable PSI.}
 \end{figure*}
 
 \textit{Forecast (Fig.~\ref{fig:v12}).} Quantile gradient boosting trained on years up to 2020
-forecasts 735 country-years in 2021--2025 with an RMSE of 10.1 points ($R^2=0.84$). As the drift chart
+forecasts 735 country-years in 2021--2025 with an RMSE of 10.1 points ($R^2=0.84$). It is a
+\emph{conditional} forecast: the model sees the observed infrastructure of each 2021--2025 year and
+predicts internet use from it, so it tests whether the 2020 relation still holds, not whether the
+inputs themselves can be foreseen. As the drift chart
 anticipates, the errors are one-sided: 71\% of forecasts are too low (mean error +4.9 points) and the
 nominal 80\% interval covers only 50\% of outcomes. CQR widens the interval by 4.7 points and restores
 83\% coverage (78--93\% in each year with $n\ge180$; 2025 has only ten rows). The calibration curve
@@ -1017,7 +1024,7 @@ nominal 80\% interval covers only 50\% of outcomes. CQR widens the interval by 4
 and 68\% at nominal 50--90\%, whereas CQR covers 50, 62, 74, 83 and 94\%, within four points of the
 diagonal at every level.
 
-\inference{H3.3 is rejected for the raw model and recovered by the inner loop: uncertainty must be
+\inference{H3.3 is rejected for the raw model and recovered by re-calibration: uncertainty must be
 re-calibrated whenever the drift chart crosses its threshold, and the conformal cone then matches
 observed outcomes at every level.}
 
@@ -1057,8 +1064,9 @@ calibration curve (V12, V12b d) tested the re-calibrated intervals. The result e
 \subsection{Knowledge $K^\ast$: answering the main question}\label{sec:k2}
 Fig.~\ref{fig:v14} assembles the answer from the three workflows. Diffusion followed one S-curve
 everywhere but took off 6--12 years later outside Europe, and late starters did not climb faster
-(W1; panel a). In the 2023 cross-section, broadband ($\rho=0.79$) and the landline peak (0.81)
-separate countries, whereas mobile, raw or capped, reaches only 0.52--0.53 and SIMs per owner 0.00
+(W1; panel a). In the 2024 cross-section, broadband ($\rho=0.80$) and the landline peak (0.81 over
+182 countries) separate countries, whereas mobile, raw or capped, reaches only 0.43--0.47 and SIMs per
+owner $-0.09$
 (W1, W3; panel b). Mobile is saturated (capped median 100 per 100) in both the majority and the
 early-saturating archetypes, and late starters trail at 79, whereas fixed infrastructure separates all
 three, with median broadband of 0, 17 and 40 per 100 (W2; panel c). Every feedback loop improved the
@@ -1076,16 +1084,17 @@ stands on the curve.
 \includegraphics[width=\textwidth]{V14_synthesis_answer.png}
 \caption{\textbf{V14 (synthesis $K^\ast$): the divide is a delay on one S-curve, and fixed
 infrastructure rather than mobile marks a country's position on it.} (a) Median take-off year by region
-with bootstrap intervals (W1). (b) Spearman $\rho$ with internet use in 2023 for raw (grey) and
+with bootstrap intervals (W1). (b) Spearman $\rho$ with internet use in 2024 for raw (grey) and
 transformed (blue) features (W1, W3). (c) Mobile, broadband and landlines in 2022 by trajectory
 archetype (W2). (d) Iteration~1 against iteration~2 on three checks (W2, W3).}
 \label{fig:v14}
 \end{figure*}
 
 \subsection{A1's visual claims, re-tested}
-Table~\ref{tab:a1} lists each A1 claim, the A3 test applied to it and the verdict. Five of six are
-confirmed and quantified; one, that the gap kept widening, is refined, because the A3 data show the
-absolute gap peaking in 2014.
+Table~\ref{tab:a1} lists each A1 claim, the A3 test applied to it and the verdict. Five of the seven
+are confirmed and quantified (one, the four kinds of country, more weakly). Two are refined: the gap
+did not keep widening, because the absolute gap peaked in 2014; and countries did skip fixed lines, but
+skipping them did not bring their populations online.
 
 \begin{table*}[!t]
 \centering
@@ -1171,12 +1180,12 @@ their remaining gap, and fixed infrastructure, not mobile, marks where a country
 Three extensions follow directly. Affordability data (the price of a mobile-broadband basket as a
 share of income) would test whether the residual geography of V11 reflects price. Sub-national data
 would expose the urban--rural divide hidden by country averages. A third iteration with a
-drift-triggered retraining rule (retrain when PSI exceeds 0.2) would close W3's inner loop
-automatically rather than by analyst inspection.
+drift-triggered retraining rule (retrain when PSI exceeds 0.2) would make W3's re-calibration step
+automatic rather than an analyst decision.
 
 % =========================================================================================
 \section*{Individual Contributions}
-\begin{table}[!h]
+\begin{table}[H]
 \centering
 \footnotesize
 \begin{tabularx}{\columnwidth}{@{}l Y@{}}
@@ -1187,15 +1196,19 @@ Parikshith & Workflow W1 (statistical analysis): logistic diffusion fits, rank t
 headroom analysis, alignment in own time, segmented regression, bootstrap correlations, data-quality and
 missingness analysis, take-off map and leapfrog test (V1, V1c, V1d, V1e, V1f, V2, V3); shared transformation core with artefact rules and
 engineered features (V9); main question, workflow diagrams and system architecture (V0, W1--W3);
-synthesis (V14); integration and report \\
+synthesis (V14); integration and report. \emph{Slides and video:} title, main workflow and W1 slides;
+video segments on V0, W1 and the synthesis; live what-if demos of take-off timing and of the
+broadband and mobile levers \\
 Sindhoor & Workflow W2 (unsupervised mining): PCA; $k$-means, GMM and Ward clustering with $k$-selection,
 bootstrap co-assignment and silhouette analysis; Isolation Forest and LOF anomalies with per-year
 persistence and deviation profiles (V4, V5, V5b, V6, V6b, V6c); DTW trajectory clustering,
-dendrogram, timing and iteration comparison (V8, V8a, V8d) \\
+dendrogram, timing and iteration comparison (V8, V8a, V8d). \emph{Slides and video:} W2 slides;
+video segment on W2; live demos of the Fiji what-if and the trajectory map \\
 Varshith & Workflow W3 (supervised learning): leakage guards; Ridge, Random Forest and gradient-boosting
 models with ablations (V7, V10); SHAP and residual map (V11); PSI drift chart (V13); quantile forecast
 with conformal re-calibration, partial dependence and calibration curve (V12, V12b); browser
-demonstrator \\
+demonstrator. \emph{Slides and video:} question, W3 and conclusion slides; video segment on W3; live
+demo of the re-calibration what-if \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1280,6 +1293,7 @@ Intelligent Credit Scoring}. Hoboken, NJ, USA: Wiley, 2006.
 \onecolumn
 \appendix
 \section*{Appendix: A1 Report (included for completeness; not part of the A3 assessment)}
+\noindent\textit{Page and figure numbers quoted inside the A1 report (for example, its AI disclosure on pp.~20--22 and Figs.~1--25) refer to A1's own numbering, not to this PDF.}
 \includepdf[pages=-,scale=0.92,pagecommand={}]{A1_Report_Appendix.pdf}
 
 \end{document}

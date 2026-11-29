@@ -418,7 +418,7 @@ def fig_v14_synthesis():
            title="(a) WHEN: the divide is a delay on the same S-curve")
     # (b) WHAT discriminates in 2024: Spearman with CI, raw vs transformed
     ax = axs[0, 1]
-    s24 = clean[clean.year == 2023]
+    s24 = clean[clean.year == 2024]   # same year as V1f and V2
     items = [("broadband_subs_per100", "Fixed broadband /100"), ("log1p_broadband", "log broadband (T2)"),
              ("telephone_lines_per100", "Landlines /100"), ("landline_peak", "Landline peak (T2)"),
              ("mobile_subs_per100", "Mobile subs /100 (raw)"), ("mobile_capped", "Mobile capped at 100 (T2)"),
@@ -431,7 +431,7 @@ def fig_v14_synthesis():
         ax.text(max(hi, r) + 0.02, i, f"{r:.2f}  (n={n})", va="center", fontsize=8.5)
     ax.set_yticks(range(len(vals)), [v[0] for v in vals[::-1]])
     ax.axvline(0, color=INK, lw=0.8)
-    ax.set(xlim=(-0.3, 1.15), xlabel="Spearman ρ with internet users %, 2023 cross-section (95% CI)",
+    ax.set(xlim=(-0.3, 1.15), xlabel="Spearman ρ with internet users %, 2024 cross-section (95% CI)",
            title="(b) WHAT separates countries today: broadband and landline history, not mobile")
     # (c) WHO: archetypes share mobile, differ in broadband
     ax = axs[1, 0]
